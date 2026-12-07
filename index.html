@@ -925,7 +925,8 @@ html.sg-auth .sg-login{display:none!important}
 .cpmd li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;padding:5px 0;border-bottom:1px solid #0e3253;font-size:13px;color:#dfe8f1}
 .cpmd li b{font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
 .cpmd li em{font-style:normal;color:#8ea2bd;text-align:right}
-@media(max-width:700px){.cpmd{grid-template-columns:1fr}}</style></head><body>
+@media(max-width:700px){.cpmd{grid-template-columns:1fr}}</style>
+</head><body>
 <div id="sgLogin" class="sg-login" role="dialog" aria-labelledby="sgLoginTitle">
  <form id="sgLoginForm" class="sg-login-card" autocomplete="on" novalidate>
   <div class="sg-login-logo"><svg viewBox="0 0 210 184" aria-hidden="true"><path fill="#e00a14" d="M105 0 210 184 105 152 0 184Z"/><path fill="#fff" d="M105 32 176 155 105 133 34 155Z"/><path fill="#1d5aa6" d="M105 64 142 126 105 116 68 126Z"/></svg></div>
@@ -5104,4 +5105,51 @@ document.querySelectorAll('[data-ocf]').forEach(b=>b.onclick=()=>{F=b.dataset.oc
 (()=>{const _sh=show;show=function(s){return _sh(window.SG_ROLE==='compras'?'cp':s)};
  if(window.SG_ROLE==='compras'){show('cp');addEventListener('load',()=>show('cp'))}})();
 </script>
+<style id="segrup-mobile">
+/* ===== Formato celular (iPhone) ===== */
+@media (max-width:760px){
+ html,body{overflow-x:hidden!important;-webkit-text-size-adjust:100%}
+ html body .app{display:block!important}
+ html body .app>nav,html body .app>nav[hidden],html body .app>nav:hover{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;height:calc(62px + env(safe-area-inset-bottom))!important;margin:0!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important;
+  flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;overflow-x:auto!important;overflow-y:hidden!important;z-index:150!important;
+  background:#020f1c!important;border-top:1px solid #0e3253!important;border-right:0!important;box-shadow:0 -6px 20px #0008!important;scrollbar-width:none}
+ html body .app>nav::-webkit-scrollbar{display:none}
+ html body .app>nav .sec,html body .app>nav .lbl,html body .app>nav hr,html body .app>nav:hover .lbl{display:none!important}
+ html body .app>nav button[data-s],html body .app>nav:hover button[data-s]{flex:0 0 46px!important;width:46px!important;height:46px!important;min-height:46px!important;margin:0!important;padding:0!important;justify-content:center!important}
+ html body .app>nav button[data-s] svg{width:22px!important;height:22px!important}
+ html body .app>main{padding:78px 12px calc(86px + env(safe-area-inset-bottom))!important;margin:0!important;width:100%!important;max-width:100vw!important;box-sizing:border-box!important;overflow-x:hidden}
+ html body .app>main>section{max-width:100%!important;min-width:0!important}
+ html body .app>main h1{font-size:20px!important;line-height:1.2!important}
+ html body .app>main svg{max-width:100%}
+ /* Disponibilidad: una columna */
+ html body #availability .avx-layout,html body #availability .avx-pair,html body #availability .avx-pair:has(#avBanks.av-show-details),html body #availability .avx-day{grid-template-columns:minmax(0,1fr)!important}
+ html body #availability .avx-pair #avBanks:not(.av-show-details) .avx-row,html body #availability .avx-pair .avx-balances>.avx-static{grid-template-columns:110px minmax(0,1fr) 92px!important}
+ html body .avx-layout>*,html body .avx-pair>*{min-width:0!important;width:auto!important}
+ /* encabezados con controles: que bajen de línea */
+ html body #cd .cd-head,html body #cs .cd-head,html body #oc .oc-head,html body #fa .fa-head,html body .cp-head{flex-wrap:wrap!important;align-items:flex-start!important;gap:10px!important}
+ html body .cd-tools,html body .oc-tools,html body .fa-filters{flex-wrap:wrap!important;gap:8px!important}
+ html body .fa-cosel{margin-left:0!important}
+ html body .cd-hero{flex-wrap:wrap!important;row-gap:2px!important;font-size:13px!important}html body .cd-hero b{font-size:17px!important}
+ html body .cd-two,html body .cd-fwd{grid-template-columns:1fr!important}html body .cd-fin{flex-wrap:wrap}html body .cd-fin div{min-width:0!important;flex:1}
+ html body .cd-pan li em{display:block;margin-left:0!important}
+ /* Facturación: columna de nombres más angosta */
+ html body #fa .fa-row{grid-template-columns:118px minmax(0,1fr) 78px!important}
+ html body #fa .fa-name{font-size:10.5px!important;white-space:normal!important;line-height:1.15}
+ html body #fa .fa-hero{flex-wrap:wrap}
+ html body .fa-dview{overflow-x:auto}html body .fa-dt{min-width:560px}
+ /* Otros costos: renglón en dos líneas */
+ html body .oc-top{grid-template-columns:1fr!important;justify-items:center;gap:6px!important}
+ html body .oc-kpis{gap:14px!important;justify-content:center}
+ html body .oc-r{grid-template-columns:minmax(0,1fr) auto 50px!important;grid-template-areas:"nm v pc" "bar bar bar";row-gap:4px!important;gap:8px!important;padding:7px 0!important}
+ html body .oc-r .nm{grid-area:nm;white-space:normal!important}html body .oc-r .v{grid-area:v}html body .oc-r .oc-pc{grid-area:pc}html body .oc-r .oc-bar{grid-area:bar}html body .oc-r .oc-sp{display:none}
+ html body .oc-pk{grid-template-columns:1fr 1fr!important}html body .oc-pbox{padding:14px!important}html body .oc-pt{font-size:12px}
+ /* ventanas emergentes a pantalla casi completa */
+ html body .fa-mbox,html body .oc-pbox{width:96vw!important;max-height:88vh!important;overflow:auto!important}
+ /* tablas anchas: scroll lateral */
+ html body .ah-tw,html body .ah-box,html body #ecMas,html body .sp-fix,html body .cr-table,html body .mu-table{overflow-x:auto!important}
+ html body #sgTopTools{max-width:calc(100vw - 80px);overflow-x:auto;scrollbar-width:none}
+ html body #ecMas .ecm-ks{grid-template-columns:1fr 1fr!important}
+ html body .cp-meta{align-items:flex-start!important;text-align:left!important;flex:1 1 100%!important}html body .cp-meta *{white-space:normal!important}
+}
+</style>
 </body></html>
